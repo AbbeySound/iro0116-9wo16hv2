@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>1/16 曲目と譜面</title>
+<meta name="claude:search" content="バンドのメンバー向けに、ワンマンライブの曲目・参考音源・譜面のリンクと、リハと本番の日時をまとめたページ。曲ごとに「聴く」「譜面」のボタンが並ぶ。セットリスト・曲目表とも言う。">
+<style>
+/* VOICE 落ち着いた連絡用。IDEA リハに持っていく曲目表。PICTURE 曲のリストそのもの。
+   COLOUR 白地に青（#063AC7）。TYPE システムの日本語ゴシック。LAYOUT 1列・スマホ優先（クリスマスマーケットのページと同じ形） */
+:root{color-scheme:light dark;--bg:light-dark(#f7f9fd,#12141b);--card:light-dark(#fff,#1d2029);--ink:light-dark(#1d2230,#eceef4);--sub:light-dark(#5d6577,#a8afc0);--line:light-dark(#dfe4ef,#333847);--acc:light-dark(#063AC7,#7fa2ff);--todo:light-dark(#a0661b,#e0a85a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;line-height:1.25;margin:8px 0 2px}
+.sub1{color:var(--acc);font-weight:700;margin:0 0 4px}
+.upd{color:var(--sub);font-size:.85rem;margin:0 0 14px}
+h2{font-size:1.05rem;color:var(--acc);border-bottom:2px solid var(--acc);padding-bottom:2px;margin:22px 0 8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+.sch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}
+.sch dt{font-weight:700;white-space:nowrap}
+.sch dd{margin:0}
+.sch .s{display:block;color:var(--sub);font-size:.85rem}
+.mem{color:var(--sub);font-size:.9rem;margin:2px 0 0}
+.hint{color:var(--sub);font-size:.85rem;margin:0 0 4px}
+.rest{font-size:.85rem;color:var(--todo);font-weight:700}
+ol{list-style:none;padding:0;margin:0}
+li{border-top:1px solid var(--line);padding:9px 0}
+li:first-child{border-top:0}
+.t{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.n{color:var(--sub);font-size:.8rem;min-width:1.4em}
+.title{font-weight:700}
+.art{color:var(--sub);font-size:.85rem}
+.ver{font-size:.8rem;border:1px solid var(--line);border-radius:4px;padding:0 6px;color:var(--sub)}
+.m{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 0 1.9em;font-size:.85rem}
+.play,.sheet{display:inline-block;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;color:var(--acc);text-decoration:none;font-weight:600}
+.play:focus-visible,.sheet:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.off{border-color:var(--line);color:var(--sub);opacity:.55;font-weight:normal}
+.note{margin:4px 0 0 1.9em;font-size:.85rem;color:var(--sub)}
+.tbd .title{color:var(--todo)}
+</style></head><body><main>
+<h1>1/16 IroMusica 9° Tavolozza<br>曲目と譜面</h1>
+<p class="sub1">リクエスト曲ライブ</p>
+<p class="upd">12/10 時点の内容</p>
+
+<h2>日程</h2>
+<section>
+<dl class="sch">
+<dt>1/13（水）</dt><dd>19:00〜22:00 リハ<span class="s">ELEVEN STUDIO Aルーム（ノギ・佐藤・ヨーコ・Abbey）</span></dd>
+<dt>1/16（土）</dt><dd>19:00 開演（予定）<span class="s">高松 SUMUS CAFE</span></dd>
+</dl>
+<p class="mem">出演：Abbey（dr）・ヨーコ（vo）・佐藤隼人（key）・ノギカズヤ（bass）・北沢さとる（gt）</p>
+</section>
+
+<h2>曲目</h2>
+<p class="hint">※曲の並びは演奏する順番ではありません　<span class="rest">あと1曲未定</span></p>
+<section>
+<ol id="list"></ol>
+</section>
+</main>
+<script>
+{
+  // url：参考音源＝原曲のYouTube（空白区切りで複数可・「ラベル|URL」でラベル付き）／score：譜面のリンク（空白区切りで複数可）
+  const songs = [
+    {t:"Dynamite", a:"BTS", url:"https://www.youtube.com/watch?v=gdZLi9oWNZg"},
+    {t:"ハレンチ", a:"ちゃんみな", url:"https://www.youtube.com/watch?v=L3P0LgwuPPo"},
+    {t:"Happy", a:"Pharrell Williams", url:"https://www.youtube.com/watch?v=ZbZSe6N_BXs"},
+    {t:"You Are My Destiny", a:"Paul Anka", url:"https://www.youtube.com/watch?v=NrUQENdWVRk", note:"ボーカル：Abbey"},
+    {t:"未完成のメロディ", a:"矢井田瞳", url:"https://www.youtube.com/watch?v=xQz73YnpQ8s"},
+    {t:"Celebration", a:"Kool & The Gang", url:"https://www.youtube.com/watch?v=3GwjfUFyY6M"},
+    {t:"木綿のハンカチーフ", a:"椎名林檎", v:"椎名林檎ver", url:"椎名林檎ver|https://www.youtube.com/watch?v=tfoWsw_S_vI 原曲・太田裕美|https://www.youtube.com/watch?v=PC_oQmjcxLo", score:"https://www.dropbox.com/scl/fi/6d0rusovwp8navpu41p9l/.pdf?rlkey=w19jl92qrgzxo1xkfw289ipw6&dl=0"},
+    {t:"COLORS", a:"宇多田ヒカル", url:"https://www.youtube.com/watch?v=04RQ6uLSf64"},
+    {t:"冬のファンタジー", a:"カズン", url:"https://www.youtube.com/watch?v=8oXW63oSaLk"},
+    {t:"満ちてゆく", a:"藤井風", url:"https://www.youtube.com/watch?v=ptiK8U4WlSc", score:"https://abbeysound.github.io/xmas-su7860oex5/scores/michiteyuku-minus2.pdf"},
+    {t:"能動的三分間", a:"東京事変", url:"https://www.youtube.com/watch?v=NTKwzRAdY7w"},
+  ];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const marks = "①②③④⑤";
+  const btns = (str, cls, label) => {
+    const us = (str || "").split(/\s+/).map(x => { const k = x.lastIndexOf("|"); return k < 0 ? ["", x] : [x.slice(0, k), x.slice(k + 1)]; }).filter(([, u]) => u.startsWith("http"));
+    if (!us.length) return `<span class="${cls} off">${label}</span>`;
+    return us.map(([lab, u], i) => `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${label}${lab ? "（" + esc(lab) + "）" : (us.length > 1 ? marks[i] || "" : "")}</a>`).join("");
+  };
+  const rows = songs.map((s, i) => `<li><div class="t"><span class="n">${i + 1}</span><span class="title">${esc(s.t)}</span><span class="art">${esc(s.a)}</span>${s.v ? `<span class="ver">${esc(s.v)}</span>` : ""}</div>`
+    + `<div class="m">${btns(s.url, "play", "▶ 聴く")}${btns(s.score, "sheet", "譜面")}</div>`
+    + (s.note ? `<div class="note">${esc(s.note)}</div>` : "") + `</li>`);
+  rows.push(`<li class="tbd"><div class="t"><span class="n">${songs.length + 1}</span><span class="title">未定</span></div></li>`);
+  document.getElementById("list").innerHTML = rows.join("");
+}
+</script></body></html>
