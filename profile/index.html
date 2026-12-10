@@ -40,7 +40,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px 
 </style></head><body><main>
 <h1>イロムジカ メンバープロフィール</h1>
 <p class="lead">イロムジカの紹介（ホームページ・SNS・フライヤー・ラジオやイベントでの紹介・ライブのMC）に使うプロフィールです。書ける範囲で大丈夫です。</p>
-<p class="sub">「公開してよい場所」で選んだところだけに使います。書き終わったら、いちばん下のボタンで Abbey に送ってください。</p>
+<p class="sub">書き終わったら、いちばん下のボタンで Abbey に送ってください。</p>
 
 <form id="f" novalidate>
   <div class="f"><label for="name">お名前<span class="req">必須</span></label><input type="text" id="name" autocomplete="name"></div>
@@ -52,14 +52,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px 
   <div class="f"><label for="start">音楽を始めたきっかけ</label><textarea id="start"></textarea></div>
   <div class="f"><label for="fav">好きなアーティスト・影響を受けた音楽</label><input type="text" id="fav"></div>
   <div class="f"><label for="live">ライブでの聞きどころ・ひとこと</label><span class="help">ライブのMCでメンバー紹介に使います</span><textarea id="live"></textarea></div>
-  <div class="f"><span class="lab">公開してよい場所<span class="req">必須</span></span><span class="help">使ってよいところを全部選んでください</span>
-    <div class="checks" id="where">
-      <label><input type="checkbox" value="ホームページ">ホームページ</label>
-      <label><input type="checkbox" value="SNS">SNS</label>
-      <label><input type="checkbox" value="フライヤー">フライヤー</label>
-      <label><input type="checkbox" value="ラジオ・イベントでの紹介">ラジオ・イベントでの紹介</label>
-      <label><input type="checkbox" value="ライブのMC">ライブのMC</label>
-    </div></div>
   <div class="f"><label for="ng">載せないでほしいことがもしあれば</label><textarea id="ng"></textarea></div>
   <p class="photo">📷 宣材写真（顔がわかるもの・楽器を持っているものなど）は、このページではなく LINE で Abbey に送ってください。</p>
   <p class="err" id="err" role="alert"></p>
@@ -82,9 +74,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px 
   const $ = id => document.getElementById(id);
   const F = [["name","お名前",1],["part","担当パート",1],["short","ひとことプロフィール",1],["p200","プロフィール（200字程度）",1],["pfree","プロフィール（字数の制限なし）",0],["career","これまでの主な活動",0],["start","音楽を始めたきっかけ",0],["fav","好きなアーティスト・影響を受けた音楽",0],["live","ライブでの聞きどころ・ひとこと",0],["ng","載せないでほしいこと",0]];
   const KEY = "iromusica-profile-draft";
-  const boxes = () => [...document.querySelectorAll("#where input")];
-  const save = () => { try { const d = {}; F.forEach(([k]) => d[k] = $(k).value); d.where = boxes().filter(b => b.checked).map(b => b.value); localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} };
-  try { const d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d) { F.forEach(([k]) => { if (typeof d[k] === "string") $(k).value = d[k]; }); boxes().forEach(b => b.checked = (d.where || []).includes(b.value)); } } catch (e) {}
+  const save = () => { try { const d = {}; F.forEach(([k]) => d[k] = $(k).value); localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} };
+  try { const d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d) { F.forEach(([k]) => { if (typeof d[k] === "string") $(k).value = d[k]; }); } } catch (e) {}
   const counts = () => document.querySelectorAll(".count").forEach(c => { c.textContent = $(c.dataset.for).value.length + "字"; });
   counts();
   document.getElementById("f").addEventListener("input", () => { counts(); save(); });
@@ -92,13 +83,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px 
   const build = () => {
     const lines = ["【イロムジカ プロフィール】"];
     F.forEach(([k, l]) => { const v = $(k).value.trim(); if (v) lines.push("■" + l + "\n" + v); });
-    lines.push("■公開してよい場所\n" + boxes().filter(b => b.checked).map(b => b.value).join("・"));
     return lines.join("\n\n");
   };
   document.getElementById("f").addEventListener("submit", ev => {
     ev.preventDefault();
     const miss = F.filter(([k, , r]) => r && !$(k).value.trim()).map(([, l]) => l);
-    if (!boxes().some(b => b.checked)) miss.push("公開してよい場所");
     if (miss.length) { $("err").textContent = "まだ書いていない必須の項目があります：" + miss.join("、"); return; }
     $("err").textContent = "";
     const t = build();
