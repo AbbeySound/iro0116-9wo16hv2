@@ -52,7 +52,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px 
   <div class="f"><label for="start">音楽を始めたきっかけ</label><textarea id="start"></textarea></div>
   <div class="f"><label for="fav">好きなアーティスト・影響を受けた音楽</label><input type="text" id="fav"></div>
   <div class="f"><label for="live">ライブでの聞きどころ・ひとこと</label><span class="help">ライブのMCでメンバー紹介に使います</span><textarea id="live"></textarea></div>
-  <div class="f"><label for="sns">公開してよいSNS</label><span class="help">例：インスタ @xxxx。載せたくなければ空けてください</span><textarea id="sns"></textarea></div>
   <div class="f"><span class="lab">公開してよい場所<span class="req">必須</span></span><span class="help">使ってよいところを全部選んでください</span>
     <div class="checks" id="where">
       <label><input type="checkbox" value="ホームページ">ホームページ</label>
@@ -61,7 +60,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px 
       <label><input type="checkbox" value="ラジオ・イベントでの紹介">ラジオ・イベントでの紹介</label>
       <label><input type="checkbox" value="ライブのMC">ライブのMC</label>
     </div></div>
-  <div class="f"><label for="ng">載せないでほしいこと・そのほか</label><textarea id="ng"></textarea></div>
+  <div class="f"><label for="ng">載せないでほしいことがもしあれば</label><textarea id="ng"></textarea></div>
   <p class="photo">📷 宣材写真（顔がわかるもの・楽器を持っているものなど）は、このページではなく LINE で Abbey に送ってください。</p>
   <p class="err" id="err" role="alert"></p>
   <div class="btns"><button type="submit">送る文章を作る</button></div>
@@ -81,7 +80,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px 
 <script>
 {
   const $ = id => document.getElementById(id);
-  const F = [["name","お名前",1],["part","担当パート",1],["short","ひとことプロフィール",1],["p200","プロフィール（200字程度）",1],["pfree","プロフィール（字数の制限なし）",0],["career","これまでの主な活動",0],["start","音楽を始めたきっかけ",0],["fav","好きなアーティスト・影響を受けた音楽",0],["live","ライブでの聞きどころ・ひとこと",0],["sns","公開してよいSNS",0],["ng","載せないでほしいこと・そのほか",0]];
+  const F = [["name","お名前",1],["part","担当パート",1],["short","ひとことプロフィール",1],["p200","プロフィール（200字程度）",1],["pfree","プロフィール（字数の制限なし）",0],["career","これまでの主な活動",0],["start","音楽を始めたきっかけ",0],["fav","好きなアーティスト・影響を受けた音楽",0],["live","ライブでの聞きどころ・ひとこと",0],["ng","載せないでほしいこと",0]];
   const KEY = "iromusica-profile-draft";
   const boxes = () => [...document.querySelectorAll("#where input")];
   const save = () => { try { const d = {}; F.forEach(([k]) => d[k] = $(k).value); d.where = boxes().filter(b => b.checked).map(b => b.value); localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} };
