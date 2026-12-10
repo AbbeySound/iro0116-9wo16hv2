@@ -45,7 +45,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px 
 <form id="f" novalidate>
   <div class="f"><label for="name">お名前<span class="req">必須</span></label><input type="text" id="name" autocomplete="name"></div>
   <div class="f"><label for="part">担当パート<span class="req">必須</span></label><span class="help">例：キーボード、ベース</span><input type="text" id="part"></div>
-  <div class="f"><label for="short">ひとことプロフィール（30字くらい）<span class="req">必須</span></label><span class="help">SNSやフライヤーに載せる短い紹介</span><input type="text" id="short" data-count><span class="count" data-for="short"></span></div>
   <div class="f"><label for="p200">プロフィール（200字程度）<span class="req">必須</span></label><span class="help">ホームページやラジオで紹介するときに使います。下の「字数の制限なし」とどちらか一つだけ書くなら、こちらをお願いします</span><textarea id="p200" data-count></textarea><span class="count" data-for="p200"></span></div>
   <div class="f"><label for="pfree">プロフィール（字数の制限なし）</label><span class="help">書きたいことを、長さを気にせず書いてください</span><textarea id="pfree" data-count style="min-height:160px"></textarea><span class="count" data-for="pfree"></span></div>
   <div class="f"><label for="career">これまでの主な活動</label><span class="help">バンド・サポート・レッスンなど、書ける範囲で</span><textarea id="career"></textarea></div>
@@ -72,7 +71,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px 
 <script>
 {
   const $ = id => document.getElementById(id);
-  const F = [["name","お名前",1],["part","担当パート",1],["short","ひとことプロフィール",1],["p200","プロフィール（200字程度）",1],["pfree","プロフィール（字数の制限なし）",0],["career","これまでの主な活動",0],["start","音楽を始めたきっかけ",0],["fav","好きなアーティスト・影響を受けた音楽",0],["live","ライブでの聞きどころ・ひとこと",0],["ng","載せないでほしいこと",0]];
+  const F = [["name","お名前",1],["part","担当パート",1],["p200","プロフィール（200字程度）",1],["pfree","プロフィール（字数の制限なし）",0],["career","これまでの主な活動",0],["start","音楽を始めたきっかけ",0],["fav","好きなアーティスト・影響を受けた音楽",0],["live","ライブでの聞きどころ・ひとこと",0],["ng","載せないでほしいこと",0]];
   const KEY = "iromusica-profile-draft";
   const save = () => { try { const d = {}; F.forEach(([k]) => d[k] = $(k).value); localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} };
   try { const d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d) { F.forEach(([k]) => { if (typeof d[k] === "string") $(k).value = d[k]; }); } } catch (e) {}
