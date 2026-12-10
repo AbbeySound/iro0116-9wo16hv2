@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>イロムジカ プロフィール入力</title>
+<meta name="claude:search" content="バンドのメンバーが自分のプロフィールを入力し、まとめた文章をコピーしたりLINEで送ったりできる入力ページ。名前・ふりがな・担当パート・紹介文・公開してよい場所などを1列のフォームで書く。">
+<style>
+/* VOICE やさしい連絡用。IDEA 紙のプロフィール記入シート。PICTURE フォームそのもの。
+   COLOUR 白地に青（#063AC7）。TYPE システムの日本語ゴシック。LAYOUT 1列・スマホ優先 */
+:root{color-scheme:light dark;--bg:light-dark(#f7f9fd,#12141b);--card:light-dark(#fff,#1d2029);--ink:light-dark(#1d2230,#eceef4);--sub:light-dark(#5d6577,#a8afc0);--line:light-dark(#d5dbe8,#3a3f4f);--acc:light-dark(#063AC7,#7fa2ff);--req:light-dark(#b23a3a,#e07070);--line-g:#06C755}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:1.4rem;line-height:1.25;margin:10px 0 6px}
+.lead{margin:0 0 6px}
+.sub{color:var(--sub);font-size:.9rem;margin:0 0 14px}
+form{display:grid;gap:14px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+label,.lab{display:block;font-weight:700;margin:0 0 2px}
+.req{color:var(--req);font-size:.8rem;margin-left:6px;font-weight:700}
+.help{display:block;color:var(--sub);font-size:.85rem;font-weight:normal;margin:0 0 6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.count{display:block;text-align:right;color:var(--sub);font-size:.8rem;margin-top:2px}
+.checks{display:grid;gap:4px}
+.checks label{font-weight:normal;display:flex;align-items:center;gap:10px;min-height:40px}
+.checks input{width:20px;height:20px;accent-color:var(--acc)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+button,.btn{flex:1 1 200px;min-height:48px;border-radius:999px;border:1px solid var(--acc);background:var(--acc);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.line{background:var(--line-g);border-color:var(--line-g)}
+button.ghost{background:transparent;color:var(--acc)}
+.err{color:var(--req);font-weight:700;margin:0}
+#out{display:none}
+#out.on{display:block}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit;font-size:.95rem;margin:8px 0}
+.done{color:var(--acc);font-weight:700;margin:6px 0 0;min-height:1.4em}
+.photo{background:var(--card);border:1px dashed var(--acc);border-radius:10px;padding:12px 14px;margin:0}
+</style></head><body><main>
+<h1>イロムジカ メンバープロフィール</h1>
+<p class="lead">イロムジカの紹介（ホームページ・SNS・フライヤー・ラジオやイベントでの紹介・ライブのMC）に使うプロフィールです。書ける範囲で大丈夫です。</p>
+<p class="sub">「公開してよい場所」で選んだところだけに使います。書き終わったら、いちばん下のボタンで Abbey に送ってください。</p>
+
+<form id="f" novalidate>
+  <div class="f"><label for="name">お名前（表に出す書き方）<span class="req">必須</span></label><span class="help">例：佐藤隼人／ノギカズヤ</span><input type="text" id="name" autocomplete="name"></div>
+  <div class="f"><label for="kana">ふりがな<span class="req">必須</span></label><span class="help">ラジオなどで読むときに使います</span><input type="text" id="kana"></div>
+  <div class="f"><label for="roma">ローマ字の書き方</label><span class="help">例：Hayato Sato</span><input type="text" id="roma"></div>
+  <div class="f"><label for="part">担当パート<span class="req">必須</span></label><span class="help">例：キーボード、ベース</span><input type="text" id="part"></div>
+  <div class="f"><label for="short">ひとことプロフィール（30字くらい）<span class="req">必須</span></label><span class="help">SNSやフライヤーに載せる短い紹介</span><input type="text" id="short" data-count><span class="count" data-for="short"></span></div>
+  <div class="f"><label for="long">プロフィール文（100〜200字くらい）</label><span class="help">ホームページやラジオで紹介するときに使います</span><textarea id="long" data-count></textarea><span class="count" data-for="long"></span></div>
+  <div class="f"><label for="career">これまでの主な活動</label><span class="help">バンド・サポート・レッスンなど、書ける範囲で</span><textarea id="career"></textarea></div>
+  <div class="f"><label for="start">音楽を始めたきっかけ</label><textarea id="start"></textarea></div>
+  <div class="f"><label for="fav">好きなアーティスト・影響を受けた音楽</label><input type="text" id="fav"></div>
+  <div class="f"><label for="live">ライブでの聞きどころ・ひとこと</label><span class="help">ライブのMCでメンバー紹介に使います</span><textarea id="live"></textarea></div>
+  <div class="f"><label for="sns">公開してよいSNS</label><span class="help">例：インスタ @xxxx。載せたくなければ空けてください</span><textarea id="sns"></textarea></div>
+  <div class="f"><span class="lab">公開してよい場所<span class="req">必須</span></span><span class="help">使ってよいところを全部選んでください</span>
+    <div class="checks" id="where">
+      <label><input type="checkbox" value="ホームページ">ホームページ</label>
+      <label><input type="checkbox" value="SNS">SNS</label>
+      <label><input type="checkbox" value="フライヤー">フライヤー</label>
+      <label><input type="checkbox" value="ラジオ・イベントでの紹介">ラジオ・イベントでの紹介</label>
+      <label><input type="checkbox" value="ライブのMC">ライブのMC</label>
+    </div></div>
+  <div class="f"><label for="ng">載せないでほしいこと・そのほか</label><textarea id="ng"></textarea></div>
+  <p class="photo">📷 宣材写真（顔がわかるもの・楽器を持っているものなど）は、このページではなく LINE で Abbey に送ってください。</p>
+  <p class="err" id="err" role="alert"></p>
+  <div class="btns"><button type="submit">送る文章を作る</button></div>
+</form>
+
+<section id="out" aria-live="polite">
+  <h2 style="font-size:1.1rem;margin:22px 0 4px">この文章を Abbey に送ってください</h2>
+  <pre id="txt"></pre>
+  <div class="btns">
+    <a class="btn line" id="lineBtn" href="#" target="_blank" rel="noopener">LINEで送る</a>
+    <button type="button" id="copyBtn">コピーする</button>
+  </div>
+  <p class="done" id="done"></p>
+  <div class="btns"><button type="button" class="ghost" id="back">入力にもどって直す</button></div>
+</section>
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const F = [["name","お名前",1],["kana","ふりがな",1],["roma","ローマ字",0],["part","担当パート",1],["short","ひとことプロフィール",1],["long","プロフィール文",0],["career","これまでの主な活動",0],["start","音楽を始めたきっかけ",0],["fav","好きなアーティスト・影響を受けた音楽",0],["live","ライブでの聞きどころ・ひとこと",0],["sns","公開してよいSNS",0],["ng","載せないでほしいこと・そのほか",0]];
+  const KEY = "iromusica-profile-draft";
+  const boxes = () => [...document.querySelectorAll("#where input")];
+  const save = () => { try { const d = {}; F.forEach(([k]) => d[k] = $(k).value); d.where = boxes().filter(b => b.checked).map(b => b.value); localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} };
+  try { const d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d) { F.forEach(([k]) => { if (typeof d[k] === "string") $(k).value = d[k]; }); boxes().forEach(b => b.checked = (d.where || []).includes(b.value)); } } catch (e) {}
+  const counts = () => document.querySelectorAll(".count").forEach(c => { c.textContent = $(c.dataset.for).value.length + "字"; });
+  counts();
+  document.getElementById("f").addEventListener("input", () => { counts(); save(); });
+  document.getElementById("f").addEventListener("change", save);
+  const build = () => {
+    const lines = ["【イロムジカ プロフィール】"];
+    F.forEach(([k, l]) => { const v = $(k).value.trim(); if (v) lines.push("■" + l + "\n" + v); });
+    lines.push("■公開してよい場所\n" + boxes().filter(b => b.checked).map(b => b.value).join("・"));
+    return lines.join("\n\n");
+  };
+  document.getElementById("f").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const miss = F.filter(([k, , r]) => r && !$(k).value.trim()).map(([, l]) => l);
+    if (!boxes().some(b => b.checked)) miss.push("公開してよい場所");
+    if (miss.length) { $("err").textContent = "まだ書いていない必須の項目があります：" + miss.join("、"); return; }
+    $("err").textContent = "";
+    const t = build();
+    $("txt").textContent = t;
+    $("lineBtn").href = "https://line.me/R/share?text=" + encodeURIComponent(t);
+    $("done").textContent = "";
+    $("out").classList.add("on");
+    $("out").scrollIntoView({behavior: "smooth", block: "start"});
+  });
+  $("copyBtn").addEventListener("click", async () => {
+    const t = $("txt").textContent;
+    try { await navigator.clipboard.writeText(t); $("done").textContent = "コピーしました。LINEに貼り付けて Abbey に送ってください。"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($("txt")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("done").textContent = "文章を選びました。長押しでコピーしてください。"; }
+  });
+  $("back").addEventListener("click", () => { $("out").classList.remove("on"); window.scrollTo({top: 0, behavior: "smooth"}); });
+}
+</script></body></html>
