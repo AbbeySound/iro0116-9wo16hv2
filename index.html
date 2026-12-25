@@ -41,7 +41,7 @@ li:first-child{border-top:0}
 </style></head><body><main>
 <h1>1/16 IroMusica 9° Tavolozza<br>曲目と譜面</h1>
 <p class="sub1">リクエスト曲ライブ</p>
-<p class="upd">12/25 時点の内容</p>
+<p class="upd">12/26 時点の内容</p>
 
 <h2>日程</h2>
 <section>
@@ -53,7 +53,7 @@ li:first-child{border-top:0}
 </section>
 
 <h2>曲目</h2>
-<p class="hint">※曲の並びは演奏する順番ではありません　<span class="rest">あと1曲未定</span></p>
+<p class="hint">※曲の並びは演奏する順番ではありません</p>
 <section>
 <ol id="list"></ol>
 </section>
@@ -73,6 +73,10 @@ li:first-child{border-top:0}
     {t:"冬のファンタジー", a:"カズン", url:"https://www.youtube.com/watch?v=8oXW63oSaLk"},
     {t:"満ちてゆく", a:"藤井風", url:"https://www.youtube.com/watch?v=ptiK8U4WlSc", score:"https://abbeysound.github.io/xmas-su7860oex5/scores/michiteyuku-minus2.pdf"},
     {t:"能動的三分間", a:"東京事変", url:"https://www.youtube.com/watch?v=NTKwzRAdY7w", score:"https://abbeysound.github.io/iro0116-9wo16hv2/scores/noudouteki-leadsheet.pdf"},
+    {t:"FUNKYウーロン茶", a:"SUPER BUTTER DOG"},
+    {t:"キラキラ武士", a:"レキシ", url:"ライブ版|https://youtu.be/WUr7MDCX4OY"},
+    {t:"YMCA", a:""},
+    {t:"夜の踊り子", a:"サカナクション"},
   ];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const marks = "①②③④⑤";
@@ -84,7 +88,6 @@ li:first-child{border-top:0}
   const rows = songs.map((s, i) => `<li><div class="t"><span class="n">${i + 1}</span><span class="title">${esc(s.t)}</span><span class="art">${esc(s.a)}</span>${s.v ? `<span class="ver">${esc(s.v)}</span>` : ""}</div>`
     + `<div class="m">${btns(s.url, "play", "▶ 聴く")}${btns(s.score, "sheet", "譜面")}</div>`
     + (s.note ? `<div class="note">${esc(s.note)}</div>` : "") + `</li>`);
-  rows.push(`<li class="tbd"><div class="t"><span class="n">${songs.length + 1}</span><span class="title">未定</span></div></li>`);
   document.getElementById("list").innerHTML = rows.join("");
 }
 </script></body></html>
